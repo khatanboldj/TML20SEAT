@@ -321,15 +321,23 @@ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>showPlan(+b.datas
 function ov(f){document.querySelectorAll('[data-o]').forEach(b=>b.classList.toggle('on',b.dataset.o==f));const o=$('ovPlan');o.innerHTML='';o.appendChild(drawFloor(f,null))}
 document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>ov(+b.dataset.o));ov(1);
 
-/* ---------- background music (YouTube) ---------- */
-(()=>{const VID='tFI23WMPAj0',btn=$('music');let pl=null,ready=false,want=false,on=false;
+/* ---------- background music: music.mp3 next to this file, else YouTube ---------- */
+(()=>{const VID='tFI23WMPAj0',btn=$('music');let pl=null,ready=false,want=false,on=false,mp3=null,ytLoaded=false;
+ const au=new Audio();au.loop=true;au.volume=.6;au.preload='auto';
  const set=v=>{on=v;btn.classList.toggle('on',v);btn.textContent=v?'♫':'♪'};
- function play(){want=true;set(true);if(!ready)return;try{pl.unMute();pl.setVolume(60);pl.playVideo()}catch(e){}}
- function stop(){want=false;if(ready)try{pl.pauseVideo()}catch(e){}set(false)}
- window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{videoId:VID,width:200,height:200,
+ function ytPlay(){if(!ready)return;try{pl.unMute();pl.setVolume(60);pl.playVideo()}catch(e){}}
+ function loadYT(){if(ytLoaded)return;ytLoaded=true;
+  window.onYouTubeIframeAPIReady=()=>{pl=new YT.Player('yt',{videoId:VID,width:200,height:200,
    playerVars:{autoplay:0,controls:0,loop:1,playlist:VID,playsinline:1,rel:0},
-   events:{onReady:()=>{ready=true;if(want)play()},onStateChange:e=>{if(e.data===1)set(true);else if(e.data===2&&!want)set(false)}}})};
- const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+   events:{onReady:()=>{ready=true;if(want)ytPlay()},onStateChange:e=>{if(e.data===1)set(true);else if(e.data===2&&!want)set(false)}}})};
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
+ au.addEventListener('canplay',()=>{mp3=true});
+ au.addEventListener('error',()=>{mp3=false;loadYT();if(want)ytPlay()});
+ au.src='music.mp3';
+ function play(){want=true;set(true);
+  if(mp3===false)return ytPlay();
+  au.play().then(()=>{mp3=true}).catch(()=>{if(mp3===false)ytPlay()})}
+ function stop(){want=false;au.pause();if(ready)try{pl.pauseVideo()}catch(e){}set(false)}
  btn.onclick=e=>{e.stopPropagation();(on||want)?stop():play()};
  const first=e=>{if(e.target===btn)return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!want)play()};
  addEventListener('pointerdown',first,true);addEventListener('keydown',first,true)})();
