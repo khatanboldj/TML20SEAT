@@ -323,7 +323,7 @@ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>ov(+b.dataset.o))
 
 /* ---------- background music: music.mp3 next to this file, else YouTube ---------- */
 (()=>{const VID='tFI23WMPAj0',btn=$('music');let pl=null,ready=false,want=false,on=false,mp3=null,ytLoaded=false;
- const au=new Audio();au.loop=true;au.volume=.6;au.preload='auto';
+ const au=new Audio();au.loop=true;au.volume=.6;au.preload='metadata';
  const set=v=>{on=v;btn.classList.toggle('on',v);btn.textContent=v?'♫':'♪'};
  function ytPlay(){if(!ready)return;try{pl.unMute();pl.setVolume(60);pl.playVideo()}catch(e){}}
  function loadYT(){if(ytLoaded)return;ytLoaded=true;
@@ -331,7 +331,7 @@ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>ov(+b.dataset.o))
    playerVars:{autoplay:0,controls:0,loop:1,playlist:VID,playsinline:1,rel:0},
    events:{onReady:()=>{ready=true;if(want)ytPlay()},onStateChange:e=>{if(e.data===1)set(true);else if(e.data===2&&!want)set(false)}}})};
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}
- au.addEventListener('canplay',()=>{mp3=true});
+ au.addEventListener('loadedmetadata',()=>{mp3=true});
  au.addEventListener('error',()=>{mp3=false;loadYT();if(want)ytPlay()});
  au.src='music.mp3';
  function play(){want=true;set(true);
