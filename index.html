@@ -104,7 +104,7 @@ footer{padding:30px;letter-spacing:3px;font-size:12px;background:#ffffffd9;margi
     <h1>ТАНЫ СУУДАЛ</h1>
     <p class="sub">Нэр эсвэл утасны дугаараа оруулаад ширээ, суудлаа олоорой</p>
     <form class="row" id="f" autocomplete="off">
-      <input id="q" type="search" placeholder="Нэр (жишээ: Батзаяа) эсвэл утас" aria-label="Нэр эсвэл утасны дугаар">
+      <input id="q" type="search" inputmode="text" placeholder="Нэр (жишээ: Батзаяа) эсвэл утас" aria-label="Нэр эсвэл утасны дугаар">
       <button type="submit">Хайх ↓</button>
     </form>
     <div id="ac" role="listbox"></div>
@@ -289,13 +289,17 @@ function acClose(){ac.classList.remove('open');ac.innerHTML='';acHits=[];acI=-1}
 function acPick(p){qi.value=p.disp;acClose();list.innerHTML='';select(p);qi.blur()}
 function acMark(i){acI=i;[...ac.children].forEach((b,j)=>b.classList.toggle('on',j==i));if(ac.children[i])ac.children[i].scrollIntoView({block:'nearest'})}
 function acShow(){const v=qi.value.trim(),k=skel(v);
-  if(k.length<2||/^\d+$/.test(v.replace(/\s/g,''))){acClose();return}
+  const dg=v.replace(/[\s\-+]/g,'');
+  if(/^\d+$/.test(dg)){ac.innerHTML='';acI=-1;
+    if(dg.length<8){acHits=[];ac.innerHTML='<div class="msg" style="padding:10px 14px">Утасны дугаараа 8 оронгоор бүтэн бичнэ үү ('+dg.length+'/8)</div>';ac.classList.add('open');return}
+    const h=sha256(DATA.salt+dg.slice(-8)).slice(0,16);acHits=G.filter(p=>p.ph===h)}
+  else{if(k.length<2){acClose();return}
   const kb=skel(baseName(v));
   acHits=G.filter(p=>p.tk.some(t=>t.startsWith(k)||t.startsWith(kb))).sort((a,b)=>{
     const ra=skel(baseName(a.disp)).startsWith(kb)?0:1,rb=skel(baseName(b.disp)).startsWith(kb)?0:1;
-    return ra-rb||baseName(a.disp).localeCompare(baseName(b.disp),'mn')}).slice(0,30);
+    return ra-rb||baseName(a.disp).localeCompare(baseName(b.disp),'mn')}).slice(0,30);}
   ac.innerHTML='';acI=-1;
-  if(!acHits.length){ac.innerHTML='<div class="msg" style="padding:10px 14px">Олдсонгүй</div>';ac.classList.add('open');return}
+  if(!acHits.length){ac.innerHTML='<div class="msg" style="padding:10px 14px">'+(/^\d+$/.test(dg)?'Энэ дугаараар бүртгэл олдсонгүй. Нэрээрээ хайна уу.':'Олдсонгүй')+'</div>';ac.classList.add('open');return}
   acHits.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','option');
     b.innerHTML='<b></b><small>'+p.fl+'-р давхар · Ширээ '+p.tb+'</small>';b.firstChild.textContent=p.disp;
     b.onpointerdown=e=>e.preventDefault();b.onclick=()=>acPick(p);ac.appendChild(b)});
