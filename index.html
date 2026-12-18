@@ -43,6 +43,24 @@ button:hover,a.btn:hover{background:#1d3b7d}
 .msg{color:#475569;padding:8px 2px;font-size:14px;line-height:1.6}
 #ac{max-width:520px;margin:6px auto 0;background:#fff;border:1px solid #142c60;border-radius:3px;box-shadow:0 10px 28px #142c6033;text-align:left;max-height:320px;overflow-y:auto;display:none}
 #ac.open{display:block}
+#progBody{max-height:0;overflow:hidden;transition:max-height .8s ease;text-align:left}
+#prog.open #progBody{max-height:4000px}
+.part{margin:30px 0 8px;padding:16px 18px;background:#142c60;color:#fff;border-radius:8px;display:grid;gap:3px}
+.part em{font-style:normal;letter-spacing:4px;font-size:11px;color:#F27F02;font-weight:700}
+.part strong{font-size:17px;letter-spacing:.5px}
+.part span{font-size:13px;color:#c4cde3;letter-spacing:1px}
+.tl{list-style:none;margin:0;padding:6px 0 0 0;position:relative}
+.tl:before{content:"";position:absolute;left:62px;top:14px;bottom:14px;width:2px;background:#142c6022}
+.tl li{display:grid;grid-template-columns:52px 1fr;gap:22px;padding:10px 0;position:relative;align-items:start}
+.tl li:after{content:"";position:absolute;left:57px;top:15px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #142c60;box-sizing:border-box}
+.tl time{font-weight:700;color:#142c60;font-size:15px;letter-spacing:.5px;padding-top:1px;text-align:right}
+.tl b{display:block;color:#142c60;font-size:15px;line-height:1.35}
+.tl span{display:block;color:#667085;font-size:13px;line-height:1.5;margin-top:2px}
+.tl li.hi:after{background:#142c60}
+.tl li.top:after{background:#F27F02;border-color:#F27F02;box-shadow:0 0 0 4px #F27F0233}
+.tl li.top b{color:#F27F02}
+.btn.ghost{background:transparent;color:#142c60;border:1px solid #142c60;margin-top:22px;display:block;margin-left:auto;margin-right:auto}
+#prog .btn{margin-top:6px}
 #music{position:fixed;right:14px;bottom:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid #142c60;background:#fff;color:#142c60;font-size:20px;line-height:1;padding:0;box-shadow:0 4px 14px #142c6033;cursor:pointer;letter-spacing:0}
 #music.on{background:#142c60;color:#fff}
 #ytw{position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
@@ -148,12 +166,49 @@ footer{padding:30px;letter-spacing:3px;font-size:12px;background:#ffffffd9;margi
   <div id="ovPlan"></div>
 </section>
 
-<section>
-  <small>EVENT DETAILS</small>
-  <h2>12 САРЫН 19</h2>
-  <p>Бямба гараг · 18:00<br>МПМ эвент танхим, 4 давхар</p>
-  <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=MPM%20event%20hall%20Ulaanbaatar">Газрын зураг харах ↗</a>
-  <p class="note">Утасны дугаарыг энэ хуудсанд нээлттэй хадгалаагүй — зөвхөн шифрлэсэн хэлбэрээр тулгана.</p>
+<section id="prog">
+  <small>ҮДШИЙН ХӨТӨЛБӨР</small>
+  <h2>2026.12.19</h2>
+  <p>19:00 — 00:00</p>
+  <button type="button" class="btn" id="progBtn" aria-expanded="false" aria-controls="progBody">Хөтөлбөртэй танилцах ↓</button>
+  <div id="progBody">
+    <div class="part"><em>PART I</em><strong>20 жилийн түүх, амжилт, бахархал</strong><span>19:00 – 21:00</span></div>
+    <ol class="tl">
+<li class="hi"><time>19:00</time><div><b>GRAND OPENING</b><span>Нээлтийн бүжиг, гэрлийн шоу · Морин хуурч Отгонбаяр «Сэрсэн тал»</span></div></li>
+<li class=""><time>19:10</time><div><b>Нээлтийн хөтлөлт</b><span>ТМЛ группийн 20 жилийн танилцуулга</span></div></li>
+<li class=""><time>19:15</time><div><b>Нээлтийн мэндчилгээ · Эхний хундага</b><span>Үүсгэн байгуулагч ноён Хархүүгийн Тэгшээ</span></div></li>
+<li class=""><time>19:25</time><div><b>Түүхэн кино</b><span>ТМЛ группийн 20 жилийн түүх</span></div></li>
+<li class=""><time>19:33</time><div><b>Эхний зоог</b></div></li>
+<li class=""><time>19:45</time><div><b>Хоёр дахь хундага</b><span>Хуамейда ХХК-ийн Ерөнхий нягтлан бодогч хатагтай Чагнаадоржийн Наранцацралт</span></div></li>
+<li class=""><time>19:52</time><div><b>Ажилтнуудын клип · 1</b></div></li>
+<li class=""><time>19:57</time><div><b>Гурав дахь мэндчилгээ</b><span>Ти Эм Эл Экспресс ХХК-ийн Тээвэр хариуцсан менежер Амарболдын Шинэзаяа</span></div></li>
+<li class="hi"><time>20:03</time><div><b>Шагнал гардуулах ёслол</b><span>Салбарын яамдын шагнал, Төрийн дээд шагнал — нийт 23 шагналтан</span></div></li>
+<li class=""><time>20:40</time><div><b>Дуучин Эрдэнэчимэг</b><span>Үзүүлбэр</span></div></li>
+<li class=""><time>20:52</time><div><b>Завсарлага</b></div></li>
+    </ol>
+    <div class="part"><em>PART II</em><strong>Celebration &amp; Entertainment</strong><span>21:00 – 00:00</span></div>
+    <ol class="tl">
+<li class=""><time>21:00</time><div><b>Хөтлөгчдийн мэндчилгээ</b><span>Хундага өргөх</span></div></li>
+<li class=""><time>21:07</time><div><b>Ажилтнуудын клип · 2</b></div></li>
+<li class=""><time>21:12</time><div><b>Хоёрдугаар зоог</b></div></li>
+<li class=""><time>21:22</time><div><b>Ажилтнуудын клип · 3</b></div></li>
+<li class="hi"><time>21:27</time><div><b>Сугалаа · 1</b><span>500,000₮ × 12 азтан · 1,000,000₮ × 8 азтан</span></div></li>
+<li class=""><time>21:42</time><div><b>Ажилтнуудын клип · 4</b></div></li>
+<li class=""><time>21:47</time><div><b>GAME 1 · Аяыг үргэлжлүүл</b><span>3 үетэй, хасагдах шаттай</span></div></li>
+<li class=""><time>22:02</time><div><b>3 ОХИН хамтлаг</b><span>Үзүүлбэр</span></div></li>
+<li class=""><time>22:14</time><div><b>Дуучин Амархүү</b><span>Үзүүлбэр</span></div></li>
+<li class="hi"><time>22:26</time><div><b>Сугалаа · 2</b><span>1,500,000₮ × 6 азтан · 2,000,000₮ × 3 азтан</span></div></li>
+<li class=""><time>22:36</time><div><b>Ажилтнуудын клип · 5</b></div></li>
+<li class="hi"><time>22:41</time><div><b>Champagne toast</b><span>20 жилийн хундага: ноён Цогжилийн Хүслэн · Хамтын дурсгалын зураг</span></div></li>
+<li class=""><time>22:51</time><div><b>GAME 2 · Эрдэнэсийн эрэл</b><span>Эрэгтэйчүүдийн дунд, хасагдах шаттай</span></div></li>
+<li class="top"><time>23:06</time><div><b>GRAND PRIZE · Супер сугалаа</b><span>3,000,000₮ × 2 азтан · 5,000,000₮ × 1 азтан</span></div></li>
+<li class=""><time>23:16</time><div><b>LUMINO хамтлаг</b><span>Тоглолт</span></div></li>
+<li class=""><time>23:36</time><div><b>MORNING STAR хамтлаг</b><span>Тоглолт</span></div></li>
+<li class=""><time>23:56</time><div><b>Төгсгөлийн хөтлөлт</b><span>Хаалтын үг, ерөөл · Бүжгийн талбайд урих</span></div></li>
+<li class="top"><time>00:00</time><div><b>DJ AFTER PARTY</b><span>Чөлөөт хэсэг</span></div></li>
+    </ol>
+    <button type="button" class="btn ghost" id="progClose">Хураах ↑</button>
+  </div>
 </section>
 <footer>TML GROUP · SHAPING THE FUTURE</footer>
 </main>
@@ -341,6 +396,10 @@ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>ov(+b.dataset.o))
  btn.onclick=e=>{e.stopPropagation();(on||want)?stop():play()};
  const first=e=>{if(e.target===btn)return;removeEventListener('pointerdown',first,true);removeEventListener('keydown',first,true);if(!want)play()};
  addEventListener('pointerdown',first,true);addEventListener('keydown',first,true)})();
+/* ---------- program toggle ---------- */
+(()=>{const sec=$('prog'),b=$('progBtn');const tog=o=>{sec.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Хөтөлбөр ↑':'Хөтөлбөртэй танилцах ↓';
+  if(o)setTimeout(()=>$('progBody').scrollIntoView({behavior:'smooth',block:'start'}),120);else sec.scrollIntoView({behavior:'smooth',block:'start'})};
+ b.onclick=()=>tog(!sec.classList.contains('open'));$('progClose').onclick=()=>tog(false)})();
 const pq=new URLSearchParams(location.search).get('q');if(pq){$('q').value=pq;search(pq)}
 </script>
 </body>
