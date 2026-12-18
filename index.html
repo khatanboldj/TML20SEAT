@@ -63,6 +63,8 @@ button:hover,a.btn:hover{background:#1d3b7d}
 #prog .btn{margin-top:6px}
 #music{position:fixed;right:14px;bottom:14px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid #142c60;background:#fff;color:#142c60;font-size:20px;line-height:1;padding:0;box-shadow:0 4px 14px #142c6033;cursor:pointer;letter-spacing:0}
 #music.on{background:#142c60;color:#fff}
+#music.wait{animation:mpulse 1.6s ease-out infinite}
+@keyframes mpulse{0%{box-shadow:0 0 0 0 #142c6066}100%{box-shadow:0 0 0 16px #142c6000}}
 #ac button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#fff;color:#142c60;border:0;border-bottom:1px solid #e3e7ee;border-radius:0;font-size:16px;letter-spacing:0;text-align:left;cursor:pointer}
 #ac button:last-child{border-bottom:0}
 #ac button:hover,#ac button.on{background:#eef1f7}
@@ -378,14 +380,15 @@ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>ov(+b.dataset.o))
 /* ---------- background music: autoplay on open, note button = mute/unmute ---------- */
 (()=>{const btn=$('music'),au=new Audio('music.mp3');au.loop=true;au.volume=.6;au.preload='auto';
  let userMuted=false;
- const ui=()=>{const audible=!au.paused&&!au.muted;btn.classList.toggle('on',audible);btn.textContent=audible?'♫':'♪';btn.setAttribute('aria-pressed',audible)};
+ const ui=()=>{const on=!userMuted,wait=on&&(au.muted||au.paused);btn.classList.toggle('on',on);btn.classList.toggle('wait',wait);btn.textContent=on?'♫':'♪';btn.setAttribute('aria-pressed',on)};
  ['play','pause','volumechange'].forEach(ev=>au.addEventListener(ev,ui));
  au.play().catch(()=>{au.muted=true;au.play().catch(()=>{})});
  const unlock=e=>{if(e&&e.target===btn)return;['pointerdown','touchend','click','keydown'].forEach(ev=>removeEventListener(ev,unlock,true));
   if(userMuted)return;au.muted=false;au.play().catch(()=>{})};
  ['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlock,true));
- btn.onclick=e=>{e.stopPropagation();const audible=!au.paused&&!au.muted;
-  if(audible){au.muted=true;userMuted=true}else{userMuted=false;au.muted=false;au.play().catch(()=>{})}
+ btn.onclick=e=>{e.stopPropagation();
+  if(!userMuted&&(au.muted||au.paused)){au.muted=false;au.play().catch(()=>{})}
+  else if(!userMuted){au.muted=true;userMuted=true}else{userMuted=false;au.muted=false;au.play().catch(()=>{})}
   unlock();ui()};
  ui()})();
 /* ---------- program toggle ---------- */
